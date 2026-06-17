@@ -1,0 +1,127 @@
+/* ==========================================================================
+   responsivo.css — adaptações por tamanho de tela.
+   Mobile-first reforçado: o menu vira gaveta e tudo empilha com folga.
+   ========================================================================== */
+
+/* ---------- Telas médias (até 1024px) ---------- */
+@media (max-width: 1024px) {
+  :root { --largura-menu: 232px; }
+  .conteudo { padding: var(--espaco-4) var(--espaco-4) var(--espaco-5); }
+  .cabecalho { padding: var(--espaco-3) var(--espaco-4); }
+}
+
+/* ---------- Tablet / mobile (até 860px) ---------- */
+@media (max-width: 860px) {
+  /* Menu lateral vira gaveta deslizante */
+  .menu-lateral {
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform .26s ease;
+    box-shadow: var(--sombra-media);
+    z-index: 50;
+  }
+  .menu-lateral--aberto { transform: translateX(0); }
+  .menu-lateral__fechar { display: flex; }
+
+  .cabecalho__menu { display: flex; }
+
+  /* Cabeçalho fixo mais compacto */
+  .cabecalho { gap: var(--espaco-2); }
+  .cabecalho__h1 { font-size: 22px; }
+
+  /* O texto do botão de novo agendamento some, fica só o "+" */
+  #botaoNovoAgendamento span { display: none; }
+  #botaoNovoAgendamento { padding: 10px; }
+
+  /* Colunas empilham */
+  .colunas__principal,
+  .colunas__lateral { flex: 1 1 100%; }
+}
+
+/* ---------- Mobile (até 560px) ---------- */
+@media (max-width: 560px) {
+  body { font-size: 14.5px; }
+
+  .conteudo { padding: var(--espaco-3) var(--espaco-3) var(--espaco-5); }
+  .cabecalho { padding: var(--espaco-3); min-height: 70px; }
+
+  .faixa-teste { font-size: 12.5px; padding: 9px var(--espaco-3); gap: var(--espaco-2); }
+
+  /* Indicadores em coluna única, mais respiráveis */
+  .indicador { flex: 1 1 100%; min-width: 0; padding: var(--espaco-3); }
+  .indicador__valor { font-size: 27px; }
+
+  .cartao { padding: var(--espaco-3); border-radius: var(--raio-medio); }
+
+  .bloco-titulo { margin: var(--espaco-4) 0 var(--espaco-2); }
+  .bloco-titulo__texto { font-size: 17px; }
+
+  /* Formulário com data e hora empilhados */
+  .campo-duplo { flex-direction: column; gap: var(--espaco-3); }
+
+  /* Tabela de clientes vira cartões empilhados */
+  .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+  .tabela thead { display: none; }
+  .tabela tr {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-medio);
+    margin-bottom: var(--espaco-2);
+    padding: var(--espaco-2);
+    background: var(--cor-superficie);
+  }
+  .tabela td { border: none; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-2); }
+  .tabela td::before {
+    content: attr(data-rotulo);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cor-texto-fraco);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .tabela td.celula-sem-rotulo::before { content: ""; }
+  .tabela td.celula-sem-rotulo { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--cor-borda); }
+  .celula-cliente { justify-content: flex-start; }
+
+  /* Janela ocupa quase a tela toda */
+  .janela { padding: 0; align-items: flex-end; }
+  .janela__caixa {
+    max-width: 100%;
+    border-radius: var(--raio-grande) var(--raio-grande) 0 0;
+    max-height: 92vh;
+  }
+
+  .grafico-barras { gap: 5px; }
+  .botoes-compartilhar .botao { flex: 1 1 100%; }
+}
+
+/* ---------- Telas muito estreitas (até 380px) ---------- */
+@media (max-width: 380px) {
+  .cabecalho__sobretitulo { display: none; }
+  .marca__nome { font-size: 19px; }
+  .indicador__valor { font-size: 25px; }
+}
+
+/* ---------- Adições de Responsividade ---------- */
+@media (max-width: 860px) {
+  .painel-detalhe {
+    top: auto; bottom: 0; right: 0; left: 0;
+    width: 100%; height: auto; max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+  }
+  .painel-detalhe--aberto { transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .grade-horarios__hora { font-size: 11px; width: 45px; }
+  .grade-horarios__bloco { padding: 4px 8px; }
+  
+  .modal-cliente { max-width: 100%; border-radius: var(--raio-grande) var(--raio-grande) 0 0; max-height: 92vh; }
+  
+  .cabecalho-agenda .seletor-periodo { display: none; }
+  .cabecalho-agenda__seletor-mobile { display: block; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 6px; font-size: 13px; }
+  
+  .qr-modal { border-radius: var(--raio-grande) var(--raio-grande) 0 0; }
+}

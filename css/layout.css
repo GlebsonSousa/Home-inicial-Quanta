@@ -1,0 +1,213 @@
+/* ==========================================================================
+   layout.css — estrutura: faixa de teste, menu lateral, cabeçalho e conteúdo
+   Estrutura toda em flexbox, conforme pedido.
+   ========================================================================== */
+
+/* ---------- Faixa do período de teste ---------- */
+.faixa-teste {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  flex-wrap: wrap;
+  padding: 10px var(--espaco-4);
+  background: var(--cor-acento-fraco);
+  color: var(--cor-acento-escuro);
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.faixa-teste__texto strong { font-weight: 600; }
+.faixa-teste__acao {
+  border: 1px solid var(--cor-acento);
+  background: transparent;
+  color: var(--cor-acento-escuro);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .18s ease, color .18s ease;
+}
+.faixa-teste__acao:hover { background: var(--cor-acento); color: #fff; }
+
+/* ---------- Esqueleto da aplicação ---------- */
+.aplicacao {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+/* ---------- Menu lateral ---------- */
+.menu-lateral {
+  display: flex;
+  flex-direction: column;
+  width: var(--largura-menu);
+  flex-shrink: 0;
+  background: var(--cor-superficie);
+  border-right: 1px solid var(--cor-borda);
+  padding: var(--espaco-4) var(--espaco-3);
+  position: sticky;
+  overflow-y: auto;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+}
+
+.menu-lateral__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--espaco-4);
+  padding: 0 var(--espaco-1);
+}
+
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca__simbolo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  background: var(--cor-acento);
+  color: #fff;
+  border-radius: 10px;
+  font-family: var(--fonte-titulo);
+  font-size: 19px;
+  font-weight: 600;
+}
+.marca__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.menu-lateral__fechar {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  padding: 4px;
+  border-radius: 8px;
+}
+.menu-lateral__fechar:hover { background: var(--cor-superficie-2); }
+
+/* Navegação */
+.navegacao {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.navegacao__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 13px;
+  border: none;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  border-radius: var(--raio-pequeno);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: background .16s ease, color .16s ease;
+}
+.navegacao__item:hover { background: var(--cor-superficie-2); color: var(--cor-texto); }
+.navegacao__icone { display: flex; color: currentColor; opacity: .85; }
+.navegacao__item--ativo {
+  background: var(--cor-acento-fraco);
+  color: var(--cor-acento-escuro);
+}
+.navegacao__item--ativo .navegacao__icone { opacity: 1; }
+
+/* Rodapé do menu — cartão do prestador */
+.menu-lateral__rodape { margin-top: var(--espaco-3); }
+.cartao-prestador {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background: var(--cor-fundo);
+}
+.cartao-prestador__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cor-positivo-fraco);
+  color: var(--cor-positivo);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.cartao-prestador__dados { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.cartao-prestador__nome { font-weight: 600; font-size: 14px; }
+.cartao-prestador__servico { font-size: 12.5px; color: var(--cor-texto-fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cobertura escura quando o menu abre no mobile */
+.cobertura-menu[hidden] { display: none; }
+.cobertura-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 39, 34, .4);
+  z-index: 35;
+  border: none;
+}
+
+/* ---------- Área principal ---------- */
+.area-principal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-5);
+  min-height: var(--altura-cabecalho);
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-fundo);
+  position: sticky;
+  overflow-y: auto;
+  top: 0;
+  z-index: 20;
+}
+.cabecalho__menu {
+  display: none;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  padding: 8px;
+  border-radius: var(--raio-pequeno);
+}
+.cabecalho__titulo { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.cabecalho__sobretitulo {
+  font-size: 12.5px;
+  color: var(--cor-texto-fraco);
+  text-transform: lowercase;
+  letter-spacing: .01em;
+}
+.cabecalho__h1 { font-size: 26px; font-weight: 500; }
+.cabecalho__acoes { display: flex; align-items: center; gap: var(--espaco-2); }
+
+/* Conteúdo */
+.conteudo {
+  flex: 1;
+  padding: var(--espaco-4) var(--espaco-5) var(--espaco-5);
+}
+
+/* Cada seção ocupa a área e some quando inativa */
+.secao { display: none; }
+.secao--ativa { display: block; animation: surgir .28s ease; }
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
